@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investigación Operativa</title>
+  <style>
+    :root {
+      --rosa: #ff8fc7;
+      --rosa-fuerte: #e6007e;
+      --rosa-claro: #ffe3f1;
+      --amarillo: #ffe066;
+      --amarillo-claro: #fff8d6;
+      --texto: #4a1d36;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--amarillo-claro);
+      color: var(--texto);
+    }
+    header {
+      background: linear-gradient(135deg, var(--rosa), var(--rosa-fuerte));
+      color: #fff;
+      text-align: center;
+      padding: 48px 16px;
+      border-bottom: 8px solid var(--amarillo);
+    }
+    header h1 {
+      font-size: clamp(1.7rem, 6vw, 3.2rem);
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,.15);
+    }
+    header p { margin-top: 8px; font-size: 1rem; opacity: .95; }
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 16px;
+      display: grid;
+      gap: 28px;
+    }
+    .ejercicio {
+      background: #fff;
+      border: 3px solid var(--rosa);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 6px 6px 0 var(--amarillo);
+    }
+    .ejercicio h2 {
+      background: var(--amarillo);
+      color: var(--rosa-fuerte);
+      font-size: 1.15rem;
+      padding: 12px 16px;
+      border-bottom: 3px solid var(--rosa);
+    }
+    .ejercicio img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+    }
+    footer {
+      background: var(--rosa);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-weight: 600;
+    }
+    #visor {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 29, 54, .92);
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      cursor: zoom-out;
+    }
+    #visor.abierto { display: flex; }
+    #visor img {
+      max-width: 100%;
+      max-height: 100%;
+      border: 4px solid var(--amarillo);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>INVESTIGACIÓN OPERATIVA</h1>
+    <p>Ejercicios resueltos</p>
+  </header>
+
+  <main>
+    <section class="ejercicio">
+      <h2>Problema 1: Fábrica de ropa</h2>
+      <img src="img/problema1.jpeg" alt="Problema 1: Fábrica de ropa">
+    </section>
+
+    <section class="ejercicio">
+      <h2>Problema 2</h2>
+      <img src="img/problema2.jpeg" alt="Problema 2">
+    </section>
+
+    <section class="ejercicio">
+      <h2>Problema 3: Transporte 4x3 con oferta &gt; demanda</h2>
+      <img src="img/problema3.jpeg" alt="Problema 3: Transporte, optimización de costos">
+    </section>
+
+    <section class="ejercicio">
+      <h2>Problema 4: Transporte con demanda &gt; oferta</h2>
+      <img src="img/problema4.jpeg" alt="Problema 4">
+    </section>
+
+    <section class="ejercicio">
+      <h2>Problema 5: Transporte con rutas prohibidas</h2>
+      <img src="img/problema5.jpeg" alt="Problema 5">
+    </section>
+
+    <section class="ejercicio">
+      <h2>Problema 6: Maximizar utilidad en distribución</h2>
+      <img src="img/problema6.jpeg" alt="Problema 6">
+    </section>
+
+    <section class="ejercicio">
+      <h2>Problema 7: Maximizar ganancias con restricciones adicionales</h2>
+      <img src="img/problema7.jpeg" alt="Problema 7">
+    </section>
+
+    <section class="ejercicio">
+      <h2>Problema 8: Maximizar beneficio con capacidades máximas por ruta</h2>
+      <img src="img/problema8.jpeg" alt="Problema 8">
+    </section>
+
+    <section class="ejercicio">
+      <h2>Problema 9: Maximizar ingresos con demandas mínimas</h2>
+      <img src="img/problema9.jpeg" alt="Problema 9">
+    </section>
+
+    <section class="ejercicio">
+      <h2>Problema 10: Transporte con penalización por faltantes</h2>
+      <img src="img/problema10.jpeg" alt="Problema 10">
+    </section>
+  </main>
+
+  <footer>Investigación Operativa</footer>
+
+  <div id="visor"><img alt="Imagen ampliada"></div>
+
+  <script>
+    const visor = document.getElementById('visor');
+    const visorImg = visor.querySelector('img');
+    document.querySelectorAll('.ejercicio img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        visorImg.src = img.src;
+        visor.classList.add('abierto');
+      });
+    });
+    visor.addEventListener('click', function () {
+      visor.classList.remove('abierto');
+    });
+  </script>
+
+</body>
+</html>
